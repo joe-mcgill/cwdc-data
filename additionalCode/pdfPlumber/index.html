@@ -1,0 +1,88 @@
+<html>
+<script>
+    function getLUdata() {
+        // Get the desired LU number from teh input box
+        var inputElement=document.getElementById('luNumber')
+        //pad single didgits to 2 character string at least
+        lu=inputElement.value.toString().padStart(2,'0')
+        //filter data to just that number
+        let obj=data.find(l => l.LUnumber===lu)
+        // Fill in a bunch of html
+        document.getElementById('results').innerHTML=`
+        <table>
+            <tr>
+                <td> LU Number </td>
+                <td> ${obj.LUnumber}</td>
+            </tr>
+            <tr>
+                <td> Arrest Date </td>
+                <td> ${obj.arrestDate}</td>
+            </tr>
+            <tr>
+                <td> Arrest Time </td>
+                <td> ${obj.arrestTime}</td>
+            </tr>
+            <tr>
+                <td> Name </td>
+                <td> ${obj.firstName} ${obj.lastName}</td>
+            </tr>
+            <tr>
+                <td> Other Name </td>
+                <td> ${obj.name2}</td>
+            </tr>
+            <tr>
+                <td>Age</td>
+                <td>${obj.age}</t>
+            </tr>
+            <tr>
+                <td>Race</td>
+                <td>${obj.race}</td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                <td>${obj.gender}</td>
+            </tr>
+            <tr>
+                <td>Charging Agency</td>
+                <td>${obj.chargingAgency}</td>
+            </tr>
+            <tr>
+                <td>Charges</td>
+                <td>${obj.charges.join('<br>')}</td>
+            </tr>
+            <tr>
+                <td>Assigned Attorney</td>
+                <td>${obj.assignedAttorney}</td>
+            </tr>
+        <table>
+    `}
+
+    
+//Gotta put in the data mmanually or start up a web server
+// The json output from the pdfPlumber python script can be pasted in as is
+var data=[]
+
+// I just wanted there to be a button or pressing enter to load
+window.addEventListener("DOMContentLoaded",(event) => {
+    var inputElementk = document.getElementById("luNumber");
+    if (inputElementk) {
+    inputElementk.addEventListener("keypress", function(event) {
+        if (event.key==="Enter"){getLUdata();}
+    });
+    } 
+})  
+</script>
+<body onload="getLUdata();">
+<!-- I used flex boxes so that you would have a neat 
+    look but also so that the charges would be in a single box for cutting and pasting -->
+<div style="display:flex;margin:10px">
+    <div style="margin:10px">Enter LU Number</div>
+    <div style="display:flex;margin:10px">
+        <input id="luNumber" value="1">
+        <button onclick="getLUdata()">Get Data</button>
+    </div>
+</div>
+<hr>
+<div id="results"></div>
+</body>
+</html>
